@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'home_static/detail.css' %}">
+
+
+<!--</section>-->
+<section class="product">
+	<div class="product__photo">
+		<div class="photo-container">
+			<div class="photo-main">
+
+			          <img src="{{ all_product.image.url }}" alt="{{ all_product.name }}" >
+			</div>
+
+		</div>
+	</div>
+	<div class="product__info">
+		<div class="title">
+			<h1>{{ all_product.name }}</h1>
+
+		</div>
+                <div class="price">
+            RS <span>{{ all_product.price }}</span>
+        </div>
+
+        <div class="stock" style="margin: 15px 0;">
+            <strong>Stock Left:</strong>
+            {% if all_product.stock > 0 %}
+                <span style="color: green; font-weight: 600;">{{ all_product.stock }}</span>
+            {% else %}
+                <span style="color: red; font-weight: 600;">Out of Stock</span>
+            {% endif %}
+        </div>
+
+		<div class="description">
+
+           <h3>Description</h3>
+            <p>{{ all_product.description }}</p>
+
+		</div>
+		{% if user.is_authenticated %}
+    <a href="{% url 'addcart' all_product.id %}">
+        <button class="buy--btn">ADD TO CART</button>
+    </a>
+{% else %}
+    <p class="text-danger">Please <a href="/accounts/login" class="text-success">Login!</a> to add items to your cart.</p>
+{% endif %}
+	</div>
+</section>
+
+{% endblock %}

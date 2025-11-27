@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- Fruits Shop Start-->
+<div class="container-fluid fruite py-5 " style="margin-top:80px;">
+    <div class="container py-5">
+        <div class="tab-class text-center">
+            <div class="row g-4">
+                <div class="col-lg-4 text-start">
+                    <h2 class="text-dark fw-bold mb-3">Blends That Spark Joy</h2>
+                </div>
+
+
+
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="tab-all">
+                    <div class="row g-4">
+                        <div class="col-lg-12">
+                            <div class="row g-4">
+                                {% for item in prod %}
+                                <div class=" col-md-6 col-lg-4 col-xl-3">
+                                    <div class="rounded position-relative fruit-item h-100 d-flex flex-column">
+
+                                        <div class="fruite-img">
+                                            <a href="{{item.get_url}}"><img src="{{item.image.url}}" class="img-fluid w-100 rounded-top" alt=""
+                                                style="height:300px;"></a>
+                                        </div>
+
+
+                                        <div class="text-white bg-secondary px-3 py-1 rounded position-absolute"
+                                            style="top: 10px; left: 10px;">{{item.category}}
+                                        </div>
+
+
+                                        <div class="p-4 border border-secondary border-top-0 rounded-bottom mt-auto">
+                                            <h4>{{item.name}}</h4>
+                                            <p>{{item.description | truncatewords:15}}</p>
+
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                {% endfor %}
+
+
+
+
+
+
+
+
+
+
+
+
+                                {% endblock %}

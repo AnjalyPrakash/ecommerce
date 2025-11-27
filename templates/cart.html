@@ -1,0 +1,90 @@
+{% load static %}
+<html lang="en">
+<head>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- jQuery (JS) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    <!-- Bootstrap Bundle JS (includes Popper.js) -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="{% static 'cart_static/cart.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<div class="card">
+    <div class="row">
+        <div class="col-md-8 cart">
+            <div class="title">
+
+                <div class="row">
+                    <div class="col">
+                        <h4><b>Shopping Cart</b></h4>
+                    </div>
+                    <div class="col align-self-center text-right text-muted">{{count}} items</div>
+                </div>
+            </div>
+          {% if ct %}
+    {% for i in ct %}
+        <div class="row border-top border-bottom">
+            <div class="row main align-items-center">
+                <div class="col-2">
+                    <img class="img-fluid" src="{{ i.product.image.url }}">
+                </div>
+
+                <div class="col">
+                    <div class="row text-muted">{{ i.product.name }}</div>
+                </div>
+
+                <div class="col">
+                    <a href="{% url 'd_cart' i.product.id %}">-</a>
+                    <a href="#" class="border">{{ i.quantity }}</a>
+                    <a href="{% url 'addcart' i.product.id %}">+</a>
+                </div>
+
+                <div class="col">
+                    &#8377; {{ i.total }}
+                    <span class="close">
+                        <a href="{% url 'remove_cart' i.product.id %}">&#10005;</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <h5 class="text-danger text-center">Cart is Empty !</h5>
+    {% endfor %}
+{% endif %}
+
+
+            <div class="back-to-shop"><a href="/">&leftarrow;</a><span class="text-muted">Back to shop</span></div>
+        </div>
+        <div class="col-md-4 summary">
+            <div>
+                <h5><b>Summary</b></h5>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col" style="padding-left:0;">ITEMS {{count}}</div>
+                <div class="col text-right">&#8377; {{total}}</div>
+            </div>
+
+            <div class="row" style="border-top: 1px solid rgba(0,0,0,.1); padding: 2vh 0;">
+                <div class="col">TOTAL PRICE</div>
+                <div class="col text-right">&#8377; {{total}}</div>
+            </div>
+            <button class="btn">CHECKOUT</button>
+        </div>
+    </div>
+
+</div>
+
+</body>
+
+</html>
